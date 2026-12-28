@@ -1,53 +1,104 @@
-# MealMatrix
+# PROJECT SUMMARY — MEALMATRIX
 
-**Tagline:** *Plan Together. Eat Better. Waste Less.*
-
-Full-stack family meal planning application inside `Common-Template/`:
-- **Frontend (`Source-Code/`):** Flutter + Dart (`com.mealmatrix`, Android & Flutter Web), Material 3 (`#39283F` Aubergine, `#D8D0C4` Warm Stone, `#C9A66B` Champagne Gold), English & Tamil localization, official logo verified (`assets/images/mealmatrix_logo.webp.png`).
-- **Backend (`Backend/`):** Java 21 + Spring Boot 3.4 + Flyway + MySQL 8 + Spring Security + BCrypt + server-side revocable JWT sessions + strict family-level authorization isolation.
-- **Cloud Guide:** [docs/CLOUD_DEPLOYMENT_GUIDE.md](docs/CLOUD_DEPLOYMENT_GUIDE.md)
+**Project Title:** *"MealMatrix: A Smart Family Meal Planning and Grocery Management System"*
 
 ---
 
-## Run Backend Independently (Port `8080`)
-```powershell
-cd "C:\Users\nithy\Desktop\mobile application\Common-Template\Backend"
-$env:DB_PASSWORD="<your_local_mysql_password>"
-.\mvnw.cmd spring-boot:run
-```
-- API Health: `http://localhost:8080/api/health`
-- DB Health:  `http://localhost:8080/api/health/db`
-- Tests (isolated H2 MySQL mode): `.\mvnw.cmd clean test`
+## 1. Name of Developer
+**Nithya** (Project Lead)
 
-## Run Flutter Web Independently (Port `5500`)
-```powershell
-cd "C:\Users\nithy\Desktop\mobile application\Common-Template\Source-Code"
-& "C:\src\flutter\bin\flutter.bat" run -d chrome --web-port=5500 `
-  --dart-define=APP_ENV=development `
-  --dart-define=API_BASE_URL=http://localhost:8080
+## 2. App Name
+**MealMatrix**
+
+- **Tagline:** *"Plan Together. Eat Better. Waste Less."*
+- **Package ID:** `com.mealmatrix`
+- **Version:** `1.0.0`
+
+## 3. Domain
+Food Technology / Smart Meal Planning / Family & Grocery Management
+
+## 4. Features
+- User Authentication (Registration, Login and Account Management)
+- Family Management (Create a Family and Join Using a Shared Family Code)
+- Home Dashboard (Meal Overview, Weekly Summary and Quick Actions)
+- Weekly Meal Planner (Plan Breakfast, Lunch and Dinner for Seven Days)
+- Smart Meal Suggestions (Generate and Customize Weekly Meal Plans)
+- Food Preferences (Vegetarian, Non-Vegetarian, Allergies and Dislikes)
+- Meal Customization (Replace Dishes and Avoid Repeated Meals)
+- Nutrition Management (Nutritional Information and Meal Tracking)
+- Automatic Shopping List (Generate Grocery Lists from Planned Meals)
+- Grocery Management (View and Manage Shopping Items)
+- Budget Management (Track Estimated Grocery and Meal Expenses)
+- Amma Mode / Cooking Assistant (Step-by-Step Cooking Instructions)
+- Cooking Timer (Start, Pause, Resume and Reset Cooking Timers)
+- Festival & Fasting Meal Planning (Pongal, Deepavali, Navaratri and Other Occasions)
+- Leftover Management (Reuse Leftover Ingredients and Reduce Food Waste)
+- Favorites & Meal History (Save Favorite Meals and View Previous Plans)
+- Language Support (Tamil and English)
+- Settings & Data Management
+
+## 5. Technologies Used
+- **Frontend:** Flutter `3.50.4`, Dart, Material 3
+- **Backend:** Java, Spring Boot
+- **Database:** MySQL `8.0`
+- **API Communication:** REST API, HTTP
+- **Android Development:** Android SDK
+- **Build & Dependency Management:** Gradle, Maven
+- **Version Control:** Git and GitHub
+- **Testing & Build:** Flutter Analyze, Flutter Test, Maven Tests, Android APK Release Build
+
+## 6. Outcomes
+- Simplifies daily and weekly family meal planning.
+- Reduces the time spent deciding what to cook.
+- Automatically generates grocery lists based on planned meals.
+- Helps families monitor food expenses and manage budgets.
+- Encourages healthier food choices through nutrition information.
+- Reduces food wastage through leftover management.
+- Enables family members to coordinate their food preferences.
+- Provides step-by-step cooking assistance through Amma Mode.
+- Delivers an Android application and Flutter Web application with backend integration.
+
+## 7. Who Is the End User
+- Families planning daily meals and managing household groceries.
+- Homemakers and parents organizing family food preferences.
+- Working professionals who want convenient weekly meal planning.
+- Individuals interested in healthy eating and budget management.
+- People looking to reduce food waste and organize their cooking routines.
+
+## 8. App Flowchart (Short, Lettered)
+
+```text
+A. Open App
+   ↓
+B. Welcome / Splash Screen
+   ↓
+C. Login / Register
+   - New User → Create Account
+   - Existing User → Login
+   ↓
+D. Home Dashboard
+   (Meal Overview, Weekly Summary and Quick Actions)
+   ├──→ E. Family Management (Create Family / Join Using Family Code)
+   ├──→ F. Food Preferences (Diet, Allergies and Dislikes)
+   ├──→ G. Weekly Meal Planner (Breakfast, Lunch and Dinner)
+   ├──→ H. Smart Meal Suggestions (Generate / Customize / Replace Meals)
+   ├──→ I. Nutrition & Budget Management
+   ├──→ J. Automatic Shopping List (Generate / Manage Groceries)
+   ├──→ K. Amma Mode / Cooking Assistant (Instructions and Timers)
+   ├──→ L. Festival & Fasting Meal Planning
+   └──→ M. Leftover Management & Favorites
+   ↓
+N. Weekly Meal Plan Summary
+   ↓
+O. Save / Update Meal Plan
+   ↓
+P. End / Logout
 ```
 
-## Run Flutter Android Emulator Independently
-```powershell
-& "C:\src\flutter\bin\flutter.bat" emulators --launch Medium_Phone_API_37.0
-cd "C:\Users\nithy\Desktop\mobile application\Common-Template\Source-Code"
-& "C:\src\flutter\bin\flutter.bat" run `
-  --dart-define=APP_ENV=development `
-  --dart-define=API_BASE_URL=http://10.0.2.2:8080
-```
+---
 
-## Build Production / Release APK (Global HTTPS Backend Required)
-```powershell
-cd "C:\Users\nithy\Desktop\mobile application\Common-Template\Source-Code"
-& "C:\src\flutter\bin\flutter.bat" build apk --release `
-  --dart-define=APP_ENV=production `
-  --dart-define=API_BASE_URL=https://api.yourdomain.com
-```
-Copy `build\app\outputs\flutter-apk\app-release.apk` → `..\apk\MealMatrix-1.0.0.apk`.
-
-## Architecture & Security Notes
-- Official logo verified byte-for-byte (`SHA-256: CFC9584C83ABBF7BB736A10FB97CCCA39590D90350850EAC980DD78D8AE9EC30`) across Splash, Onboarding, Login, Registration, Forgot Password, Dashboard, and About.
-- `ApiConfig.fromEnvironment()` strictly enforces `https://` and blocks `localhost`/`10.0.2.2`/private LAN IPs in production.
-- No passwords, JWT secrets, or `.env` files are committed to Git.
-- See [Backend/README.md](Backend/README.md) for the complete REST API list and [docs/CLOUD_DEPLOYMENT_GUIDE.md](docs/CLOUD_DEPLOYMENT_GUIDE.md) for cloud hosting.
-- **Note:** Currently `MealMatrixApp` still wires local in-memory repositories by default for standalone UI testing; full screen-by-screen swap to `MealMatrixApiClient` + live MySQL verification proceeds after configuring your local/cloud DB credentials.
+## Project Links & Guides
+- **Backend API & Setup:** [Backend/README.md](Backend/README.md)
+- **Cloud Deployment Guide:** [docs/CLOUD_DEPLOYMENT_GUIDE.md](docs/CLOUD_DEPLOYMENT_GUIDE.md)
+- **Two-Device Sync Test Plan:** [docs/STAGE4_TWO_DEVICE_SYNC_TEST.md](docs/STAGE4_TWO_DEVICE_SYNC_TEST.md)
+- **APK Build Configurations:** [docs/APK_BUILD_CONFIGURATIONS.md](docs/APK_BUILD_CONFIGURATIONS.md)
