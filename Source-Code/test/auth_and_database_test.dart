@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/database/backup_service.dart';
-import '../lib/core/database/database_driver.dart';
-import '../lib/core/database/database_schema.dart';
-import '../lib/core/database/local_structured_database.dart';
-import '../lib/core/database/meal_matrix_entities.dart';
-import '../lib/core/database/repositories/entity_repositories.dart';
-import '../lib/core/security/password_hasher.dart';
-import '../lib/core/storage/key_value_store.dart';
-import '../lib/features/auth/data/local_admin_repository.dart';
-import '../lib/features/auth/data/local_session_store.dart';
-import '../lib/features/auth/domain/admin_auth_service.dart';
-import '../lib/features/auth/domain/admin_repository.dart';
+import 'package:mealmatrix/core/database/backup_service.dart';
+import 'package:mealmatrix/core/database/database_driver.dart';
+import 'package:mealmatrix/core/database/database_schema.dart';
+import 'package:mealmatrix/core/database/local_structured_database.dart';
+import 'package:mealmatrix/core/database/meal_matrix_entities.dart';
+import 'package:mealmatrix/core/database/repositories/entity_repositories.dart';
+import 'package:mealmatrix/core/security/password_hasher.dart';
+import 'package:mealmatrix/core/storage/key_value_store.dart';
+import 'package:mealmatrix/features/auth/data/local_admin_repository.dart';
+import 'package:mealmatrix/features/auth/data/local_session_store.dart';
+import 'package:mealmatrix/features/auth/domain/admin_auth_service.dart';
+import 'package:mealmatrix/features/auth/domain/admin_repository.dart';
 
 void main() {
   group('AdminAuthService (Prompt 8)', () {
@@ -241,12 +241,13 @@ void main() {
         updatedAtIso: now,
       ));
 
+      const int nextVersion = MealMatrixSchema.currentVersion + 1;
       await db.open(
-        targetVersion: 2,
+        targetVersion: nextVersion,
         migrations: <DatabaseMigration>[
           DatabaseMigration(
-            fromVersion: 1,
-            toVersion: 2,
+            fromVersion: MealMatrixSchema.currentVersion,
+            toVersion: nextVersion,
             description: 'Add default theme setting',
             migrate: (tx) async {
               await tx.insert(MealMatrixSchema.appSettings, <String, Object?>{
@@ -260,7 +261,7 @@ void main() {
         ],
       );
 
-      expect(await db.getVersion(), 2);
+      expect(await db.getVersion(), nextVersion);
       expect((await service.settings.getById('locale'))?.value, 'en');
       expect((await service.settings.getById('theme_mode'))?.value, 'system');
 

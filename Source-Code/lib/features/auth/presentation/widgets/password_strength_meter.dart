@@ -69,12 +69,16 @@ class PasswordStrengthMeter extends StatelessWidget {
         const SizedBox(height: 6),
         Row(
           children: [
-            Text(
-              'Strength: ${_label(evaluation.strength)}',
-              style: context.textTheme.labelSmall?.copyWith(
-                color: evaluation.strength == PasswordStrength.empty
-                    ? colors.textMuted
-                    : activeColor,
+            Expanded(
+              child: Text(
+                'Strength: ${_label(evaluation.strength)}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.textTheme.labelSmall?.copyWith(
+                  color: evaluation.strength == PasswordStrength.empty
+                      ? colors.textMuted
+                      : activeColor,
+                ),
               ),
             ),
           ],

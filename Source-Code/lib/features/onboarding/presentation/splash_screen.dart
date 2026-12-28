@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/mm_brand_mark.dart';
+import '../../../core/widgets/mm_official_logo.dart';
 import '../../auth/domain/admin_auth_service.dart';
 import '../../auth/domain/admin_repository.dart';
 import '../data/onboarding_preferences.dart';
@@ -139,9 +139,11 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      MmBrandMark(
-                        logoAssetPath: widget.logoAssetPath,
-                        size: 96,
+                      MmOfficialLogo(
+                        assetPath:
+                            widget.logoAssetPath ?? MmOfficialLogo.defaultAssetPath,
+                        width: 112,
+                        height: 112,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       Text(

@@ -1,6 +1,7 @@
 export 'mm_avatar.dart';
 export 'mm_brand_mark.dart';
 export 'mm_buttons.dart';
+export 'mm_official_logo.dart';
 export 'mm_dashboard_card.dart';
 export 'mm_inputs.dart';
 export 'mm_meal_cards.dart';

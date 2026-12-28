@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/database/database_driver.dart';
-import '../lib/core/database/database_schema.dart';
-import '../lib/core/database/local_structured_database.dart';
-import '../lib/core/database/meal_matrix_entities.dart';
-import '../lib/core/database/repositories/entity_repositories.dart';
-import '../lib/features/dashboard/domain/dashboard_summary.dart';
-import '../lib/features/family/data/family_management_service.dart';
+import 'package:mealmatrix/core/database/database_driver.dart';
+import 'package:mealmatrix/core/database/database_schema.dart';
+import 'package:mealmatrix/core/database/local_structured_database.dart';
+import 'package:mealmatrix/core/database/meal_matrix_entities.dart';
+import 'package:mealmatrix/core/database/repositories/entity_repositories.dart';
+import 'package:mealmatrix/features/dashboard/domain/dashboard_summary.dart';
+import 'package:mealmatrix/features/family/data/family_management_service.dart';
 
 void main() {
   const String now = '2026-12-24T10:00:00Z';

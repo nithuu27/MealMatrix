@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/mm_brand_mark.dart';
 import '../../../core/widgets/mm_buttons.dart';
 import '../../../core/widgets/mm_inputs.dart';
+import '../../../core/widgets/mm_official_logo.dart';
 import '../../../core/widgets/mm_overlays.dart';
 import '../../../core/widgets/mm_state_views.dart';
 import '../../../core/widgets/responsive_layout.dart';
@@ -298,9 +298,11 @@ class _AdminRegistrationScreenState extends State<AdminRegistrationScreen> {
                             children: [
                               const SizedBox(height: AppSpacing.sm),
                               Center(
-                                child: MmBrandMark(
-                                  logoAssetPath: widget.logoAssetPath,
-                                  size: 68,
+                                child: MmOfficialLogo(
+                                  assetPath: widget.logoAssetPath ??
+                                      MmOfficialLogo.defaultAssetPath,
+                                  width: 78,
+                                  height: 78,
                                 ),
                               ),
                               const SizedBox(height: AppSpacing.md),
@@ -394,6 +396,7 @@ class _AdminRegistrationScreenState extends State<AdminRegistrationScreen> {
                                     const SizedBox(height: AppSpacing.md),
                                     DropdownButtonFormField<CountryMobileRule>(
                                       initialValue: _selectedCountry,
+                                      isExpanded: true,
                                       decoration: const InputDecoration(
                                         labelText: 'Country Code',
                                         prefixIcon:
@@ -404,7 +407,10 @@ class _AdminRegistrationScreenState extends State<AdminRegistrationScreen> {
                                             (rule) => DropdownMenuItem<
                                                 CountryMobileRule>(
                                               value: rule,
-                                              child: Text(rule.label),
+                                              child: Text(
+                                                rule.label,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
                                             ),
                                           )
                                           .toList(growable: false),

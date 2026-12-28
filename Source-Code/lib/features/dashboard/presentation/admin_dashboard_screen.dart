@@ -301,7 +301,11 @@ class _DashboardHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          MmBrandMark(logoAssetPath: logoAssetPath, size: 48),
+          MmOfficialLogo(
+            assetPath: logoAssetPath ?? MmOfficialLogo.defaultAssetPath,
+            width: 48,
+            height: 48,
+          ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Column(

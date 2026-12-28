@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Debug-only INTERNET + cleartext HTTP for local Spring Boot testing
+         (http://10.0.2.2:8080 or http://<PC-LAN-IP>:8080). Release builds
+         enforce HTTPS strictly. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:usesCleartextTraffic="true" />
+</manifest>

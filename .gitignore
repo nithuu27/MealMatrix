@@ -1,12 +1,25 @@
 # Build output
 **/.dart_tool/
 **/build/
+**/target/
 **/.idea/
 **/*.iml
 **/android/.gradle/
 **/android/local.properties
 **/.flutter-plugins-dependencies
 *.cache.dill*
+
+# Secrets, environment files & signing keys (NEVER commit)
+.env
+*.env
+!.env.example
+**/*.jks
+**/*.keystore
+**/key.properties
+
+# Large generated release binaries
+apk/*.apk
+apk/*.aab
 
 # Session logs stay local; the folder is kept via .gitkeep
 *.log

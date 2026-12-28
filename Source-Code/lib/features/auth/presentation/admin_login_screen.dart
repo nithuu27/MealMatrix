@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/mm_brand_mark.dart';
 import '../../../core/widgets/mm_buttons.dart';
 import '../../../core/widgets/mm_inputs.dart';
+import '../../../core/widgets/mm_official_logo.dart';
 import '../../../core/widgets/mm_state_views.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../domain/admin_auth_service.dart';
@@ -125,9 +125,11 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Center(
-                        child: MmBrandMark(
-                          logoAssetPath: widget.logoAssetPath,
-                          size: 76,
+                        child: MmOfficialLogo(
+                          assetPath: widget.logoAssetPath ??
+                              MmOfficialLogo.defaultAssetPath,
+                          width: 88,
+                          height: 88,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),

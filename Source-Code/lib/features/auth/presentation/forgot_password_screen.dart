@@ -5,6 +5,7 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/mm_buttons.dart';
 import '../../../core/widgets/mm_inputs.dart';
+import '../../../core/widgets/mm_official_logo.dart';
 import '../../../core/widgets/mm_overlays.dart';
 import '../../../core/widgets/mm_state_views.dart';
 import '../../../core/widgets/responsive_layout.dart';
@@ -239,6 +240,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const Center(
+                    child: MmOfficialLogo(width: 72, height: 72),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                   Container(
                     padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(

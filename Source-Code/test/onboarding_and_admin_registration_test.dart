@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/security/password_hasher.dart';
-import '../lib/core/storage/key_value_store.dart';
-import '../lib/features/auth/data/local_admin_repository.dart';
-import '../lib/features/auth/domain/admin_repository.dart';
-import '../lib/features/auth/domain/auth_validators.dart';
-import '../lib/features/onboarding/data/onboarding_preferences.dart';
+import 'package:mealmatrix/core/security/password_hasher.dart';
+import 'package:mealmatrix/core/storage/key_value_store.dart';
+import 'package:mealmatrix/features/auth/data/local_admin_repository.dart';
+import 'package:mealmatrix/features/auth/domain/admin_repository.dart';
+import 'package:mealmatrix/features/auth/domain/auth_validators.dart';
+import 'package:mealmatrix/features/onboarding/data/onboarding_preferences.dart';
 
 void main() {
   group('OnboardingPreferences', () {

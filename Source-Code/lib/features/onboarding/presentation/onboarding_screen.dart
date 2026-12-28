@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/mm_brand_mark.dart';
 import '../../../core/widgets/mm_buttons.dart';
+import '../../../core/widgets/mm_official_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../data/onboarding_preferences.dart';
 
@@ -151,9 +151,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               // ── Top Bar ──────────────────────────────────────────────────
               Row(
                 children: [
-                  MmBrandMark(
-                    logoAssetPath: widget.logoAssetPath,
-                    size: 38,
+                  MmOfficialLogo(
+                    assetPath:
+                        widget.logoAssetPath ?? MmOfficialLogo.defaultAssetPath,
+                    width: 40,
+                    height: 40,
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
@@ -246,10 +248,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                                 color: colors.goldOnSurfaceText,
                                               ),
                                               const SizedBox(width: 6),
-                                              Text(
-                                                text,
-                                                style: context
-                                                    .textTheme.labelMedium,
+                                              Flexible(
+                                                child: Text(
+                                                  text,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: context
+                                                      .textTheme.labelMedium,
+                                                ),
                                               ),
                                             ],
                                           ),
