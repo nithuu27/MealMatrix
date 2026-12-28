@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c79c1ac] - 2026-12-28 11:34:40 IST
+
+- **Progression**: `f27b584` --> `70f90a4` --> `c79c1ac`
+- **Old Commit Hash**: `f27b584`
+- **New Commit Hash**: `c79c1ac`
+- **Timestamp (IST)**: `2026-12-28 11:34:40 IST`
+- **Commit Message**: `docs(readme): replace project README with MealMatrix project summary`
+
+### Progression Summary
+Replaced the root `README.md` with the user's MealMatrix Project Summary (sourced from `test-application/README.md`) and formatted it cleanly for GitHub Markdown.
+Includes developer name (**Nithya**, Project Lead), domain, full feature list, technologies used, outcomes, end users, and the lettered `A–P` app flowchart.
+Preserved relative links to `Backend/README.md` and `docs/` guides.
+Screenshot: not captured (documentation-only update; existing screenshots remain at `assets/screenshots/01-onboarding-1.png`–`04-admin-registration.png`).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` in `Common-Template` contains only `.gitkeep` (no `.log` session files exist).
+No keylogger software was built, started, or executed during this session per project privacy instructions.
+Future application activity tracking uses transparent, consent-based audit logs rather than keystroke recording.
+
+---
+
 ## [f27b584] - 2026-12-28 11:28:00 IST
 
 - **Progression**: `a594331` --> `8db570a` --> `f27b584`
